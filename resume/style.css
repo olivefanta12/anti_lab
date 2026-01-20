@@ -1,0 +1,232 @@
+/* CSS Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Color Palette (Max 4 Colors) */
+    --color-bg: #F0F2F5;
+    /* 1. Page Background */
+    --color-card: #FFFFFF;
+    /* 2. Card/Content Background */
+    --color-text: #1A1A1A;
+    /* 3. Main Text */
+    --color-accent: #4361EE;
+    /* 4. Primary/Accent Color */
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+/* Main Layout - Grid */
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Typography */
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--color-accent);
+    border-bottom: 2px solid var(--color-bg);
+    padding-bottom: 8px;
+}
+
+/* REUSABLE CARDS */
+.profile-card,
+.motto-card,
+.skill-card,
+.cert-list,
+.portfolio-card {
+    background-color: var(--color-card);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* --- SECTIONS --- */
+
+/* 1. Profile Section */
+.profile-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .profile-card {
+        grid-template-columns: 200px 1fr;
+    }
+}
+
+.profile-photo {
+    display: grid;
+    place-items: center;
+}
+
+/* Profile Photo Image */
+.profile-img-real {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--color-bg);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.profile-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 10px;
+}
+
+.label {
+    font-weight: 600;
+    color: #666;
+    /* Using opacity for variation without new color */
+}
+
+/* 2. Motto Section */
+.motto-card {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background-color: var(--color-accent);
+    color: var(--color-card);
+}
+
+.motto-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.motto-sub {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+/* 3. Skills Section */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 600px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.skill-card {
+    border-left: 5px solid var(--color-accent);
+}
+
+.skill-name {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.skill-desc {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* 4. Certificates Section */
+.cert-list {
+    display: grid;
+    gap: 12px;
+}
+
+.cert-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px;
+    background-color: var(--color-bg);
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* 5. Portfolio Section */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 600px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.portfolio-card {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    /* Image, Title, Desc, Tags */
+    gap: 12px;
+    padding: 0;
+    /* Remove default padding to let image fill */
+    overflow: hidden;
+}
+
+.pf-thumbnail {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.pf-title {
+    padding: 0 20px;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+.pf-desc {
+    padding: 0 20px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.pf-tags {
+    padding: 0 20px 20px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: 8px;
+}
+
+.pf-tags span {
+    background-color: var(--color-bg);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-accent);
+}
